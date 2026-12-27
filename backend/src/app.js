@@ -1,4 +1,5 @@
 import express from 'express';
+import {fileURLToPath} from 'node:url';
 import cors from 'cors';
 import health from './routes/health.routes.js';
 import matches from './routes/matchV3.routes.js';
@@ -27,6 +28,15 @@ app.use((req,res,next)=>{
  next();
 });
 app.use(cors({origin:true}));
+if(process.env.SERVE_FRONTEND==='1'){
+ app.use('/metrics',(_req,res)=>res.sendStatus(404));
+ app.use(express.static(fileURLToPath(new URL('../../frontend/dist/',import.meta.url)),{
+  setHeaders(res){
+   res.setHeader('Content-Security-Policy',"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss:; frame-ancestors 'none'");
+   res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
+  }
+ }));
+}
 app.use('/api/health',health);
 app.get('/api/ready',async(req,res)=>{
  const postgres=await checkDatabase().then(()=>true,()=>false);
