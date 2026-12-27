@@ -1,0 +1,14 @@
+/* Keep Bootstrap's default dark text from leaking into the dark dashboard. */
+body, #root, main, .navbar, .panel, .scoreboard {
+  color: #f4fbf7 !important;
+}
+
+.brand { color: #f4fbf7 !important; }
+.brand b, .live { color: #72f0aa !important; }
+header h1 { color: #ffffff !important; }
+header h1 span, header p, .eyebrow, .details, .feed time { color: #b9d8c7 !important; }
+.panel h2 { color: #e7f8ee !important; }
+.feed article b { color: #8dffbd !important; }
+.feed article span { color: #f4fbf7 !important; }
+.connection { color: #ffd87a !important; }
+.connection.connected { color: #72f0aa !important; }

@@ -1,0 +1,10 @@
+**
+!backend/
+!backend/src/**
+!backend/package*.json
+!database/
+!database/migrations/**
+!frontend/
+!frontend/src/**
+!frontend/package*.json
+!frontend/index.html

@@ -1,0 +1,72 @@
+.skip{position:fixed;top:-100px;z-index:20;background:var(--card);padding:14px}
+.skip:focus{top:4px}
+main:focus{outline:none}
+body:has(dialog[open]){overflow:hidden}
+.auth-dialog::backdrop{background:#020712bc;backdrop-filter:blur(5px)}
+dialog.auth-dialog{margin:auto;position:fixed;inset:0;width:min(420px,92vw);padding:28px}
+.auth-dialog .auth-close{line-height:1;padding:10px}
+.actions [role=status]{display:flex;gap:8px;align-items:center;color:#ffc473}
+.actions [role=status].online{color:var(--mint)}
+.actions i{width:7px;height:7px;background:currentColor;box-shadow:0 0 0 4px #ffffff0b;border-radius:50%}
+.actions button .account-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.actions button svg{flex-shrink:0}
+nav a,.tabs a,button{transition:color .15s,background-color .15s,border-color .15s}
+.actions button:hover,.ask-panel button:hover,.chat-form button:hover{background:#89f6ce}
+.scoreline,.stats,.outcome,.feed article b{font-variant-numeric:tabular-nums}
+.chase{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chase span{padding:3px 9px;border-radius:6px;background:#081621b5;color:#eef6ff;font-size:13px}
+.recent>div{min-width:0}
+.feed article:first-of-type{background:linear-gradient(90deg,#53edb110,transparent);border-left:3px solid var(--mint);padding-left:10px}
+.feed article div,.profile,.panel p,.fixtures h2,.admin-users b,.stats,.ask-answer{overflow-wrap:anywhere}
+.feed select,.players select{min-height:40px}
+.prediction-button:enabled:hover,.fixtures article:hover{background:#162639;border-color:#415d78}
+.prediction-button.selected:enabled:hover,.leaderboard-row.current-user{background:#153c36}
+.leaderboard-title>span,.moderation-title>span{white-space:nowrap;align-self:start}
+.admin-stats div,.admin-users select,.chat-messages .own-message{background:#17283b}
+.chat-messages .own-message{border-radius:4px}
+.chat-messages{scrollbar-color:#44617d transparent}
+.admin-users,.moderation-list{max-height:65vh;overflow:auto}
+.fixtures h2 b{flex-shrink:0}
+.fixtures .section-heading strong{overflow-wrap:anywhere;min-width:0}
+@media(max-width:1150px){.actions [role=status] span{position:absolute;clip-path:inset(50%);width:1px;height:1px}.actions button{max-width:134px}nav{gap:15px}}
+@media(max-width:990px){nav a{font-size:13px;gap:5px}.topbar .wrap{gap:10px}}
+@media(max-width:930px){.topbar .wrap{gap:0}.primary .feed{max-height:65dvh;overscroll-behavior:auto}.columns{gap:16px}}
+@media(max-width:650px){
+ .wrap{width:calc(100% - 24px)}
+ .actions button{max-width:118px;min-height:40px}
+ .actions button .account-name{font-size:13px}
+ .actions{gap:12px}
+ .topbar .wrap{padding:10px 0}
+ nav a{font-size:11px;min-height:46px;justify-content:center}
+ nav{box-shadow:0 -6px 24px #0004}
+ main.wrap{margin-bottom:calc(90px + env(safe-area-inset-bottom))}
+ .hero,.panel{border-radius:14px}
+ .meta,.stats,.leaderboard-title,.moderation-title{flex-wrap:wrap}
+ .meta{gap:8px}
+ .stadium h1{font-size:clamp(18px,5.6vw,26px)}
+ .scoreline b{font-size:clamp(52px,15vw,68px)}
+ .recent>div{margin:8px -3px 0;gap:4px}
+ .recent .outcome{width:clamp(20px,6vw,30px);height:clamp(20px,6vw,30px)}
+ .recent i{height:11px}
+ .tabs,.primary .tabs{gap:0;padding:0 10px;justify-content:space-between}
+ .tabs button,.primary .tabs a{font-size:clamp(11px,3.25vw,14px)}
+ .feed article:first-of-type{padding-left:5px}
+ input,.chat-form input,.ask-panel input,.auth-dialog input{font-size:16px}
+ .chat-form button,.ask-panel button,.prediction-button{min-height:44px}
+ .prediction-button{overflow-wrap:anywhere}
+ .chat-form,.ask-panel form,.team-tabs{gap:6px}
+ .leaderboard-row{grid-template-columns:41px minmax(0,1fr) 57px 47px;gap:5px}
+ .leaderboard-row.header{font-size:10px}
+ .section-heading h1{min-width:0;font-size:24px}
+ .panel{overflow-wrap:anywhere}
+ .players .stat-table th:first-child{width:34%}
+}
+@media(max-width:355px){
+ .brand{font-size:18px}.brand svg{width:26px;margin-right:4px}.actions button{max-width:101px;padding:7px}
+ .meta{font-size:11px;gap:5px}.meta button{padding:6px}
+ .recent>div{gap:2px}.recent .outcome{width:19px;height:19px}
+ .primary .tabs a{font-size:11px}
+ .prediction-button{font-size:12px;gap:5px}
+ nav a{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+import { approve, changeRole, flagged, overview, remove, users } from '../controllers/adminChat.controller.js';
+import {actorContext} from '../config/db.js';
+const router = Router();
+router.use(requireAuth, requireRole('admin'), (req,res,next)=>actorContext.run([req.user.id,req.method==='PATCH'?'role_changed':req.method==='DELETE'?'chat_removed':'chat_approved'],next));
+router.get('/overview', overview);
+router.get('/users', users);
+router.patch('/users/:id/role', changeRole);
+router.get('/chat/flagged', flagged);
+router.post('/chat/:id/approve', approve);
+router.delete('/chat/:id', remove);
+export default router;

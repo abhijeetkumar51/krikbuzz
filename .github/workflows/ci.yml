@@ -1,0 +1,36 @@
+name: Krikbuzz CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/preflight.mjs
+      - run: npm --prefix backend ci
+      - run: npm --prefix backend test
+      - run: npm --prefix frontend ci
+      - run: npm --prefix frontend run build
+      - run: npm --prefix frontend run lint --if-present
+      - run: npm --prefix backend run lint --if-present
+      - run: npm --prefix backend audit --audit-level=high
+      - run: npm --prefix frontend audit --audit-level=high
+      - name: Prepare Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Test production containers
+        run: |
+          export JWT_SECRET=$(openssl rand -hex 32)
+          export POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          export CORS_ORIGIN=http://127.0.0.1:18088 HTTP_PORT=18088 WS_IP_LIMIT=600
+          export COMPOSE_PROJECT_NAME=kbverify36
+          docker compose -f docker-compose.prod.yml up --wait --build --scale backend=2
+          export API_URL=$CORS_ORIGIN WS_URL=ws://127.0.0.1:18088/ws?matchId=demo RUN_INTEGRATION=1
+          npm --prefix backend test
+          npm --prefix frontend run test:ui
+          node scripts/load500.mjs
+          node scripts/verify-stack.mjs kbverify36

@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+import { create, operation } from '../controllers/adminMatch.controller.js';
+import {actorContext} from '../config/db.js';
+const router = Router(); router.use(requireAuth, requireRole('admin'), (req,res,next)=>actorContext.run([req.user.id,'match_'+(req.path.split('/').slice(3).join('_')||'created')],next));
+router.post('/matches', create);
+router.post('/matches/:id/start', operation('start'));
+router.post('/matches/:id/pause', operation('pause'));
+router.post('/matches/:id/resume', operation('resume'));
+router.post('/matches/:id/complete', operation('complete'));
+router.post('/matches/:id/simulator/start', operation('simulatorStart'));
+router.post('/matches/:id/simulator/stop', operation('simulatorStop'));
+export default router;

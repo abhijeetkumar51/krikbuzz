@@ -1,0 +1,23 @@
+.team-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.team-tabs button{display:flex;align-items:center;gap:9px;font-size:14px}
+.team-tabs button[aria-pressed=true]{background:#12392f;border-color:#2d866b}
+.team-tabs .flag{width:24px;height:16px}
+.players .section-heading,.players>h2{margin:25px 0 12px}
+.players .section-heading:first-child{margin-top:0}
+.players .section-heading span,.players small,.players .source,.waiting{color:var(--muted);font-size:13px}
+.players select{font-size:14px}
+.stat-scroll{overflow-x:auto}
+.stat-table{font-variant-numeric:tabular-nums}
+.stat-table th:first-child{text-align:left;width:42%;padding-left:9px}
+.stat-table th,.stat-table td{padding:12px 5px;text-align:right}
+.stat-table thead{background:#19283a;color:#bdcce0}
+.stat-table small{display:block;font-weight:400}
+.stat-table .key-stat,.at-crease summary,.stand b{color:var(--mint);font-weight:700}
+.at-crease{background:#53edb10a}
+.stat-table summary{cursor:pointer;overflow-wrap:anywhere}
+.stat-table summary::marker{color:#7390a9;font-size:.8em}
+.waiting{margin-top:14px}
+.stand{display:grid;grid-template-columns:1fr auto;gap:6px;margin:14px 0;font-size:14px}
+.stand progress{grid-column:1/-1;accent-color:var(--mint);width:100%;height:7px}
+.players .source{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+@media(max-width:650px){.stat-table th,.stat-table td{padding:10px 3px;font-size:12px}.stat-table small{font-size:11px}.team-tabs button{padding:8px;font-size:12px;gap:5px}.primary .tabs{gap:14px;padding:0 10px}.primary .tabs a{font-size:12px}.players .section-heading span{font-size:12px}}

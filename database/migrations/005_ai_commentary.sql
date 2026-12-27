@@ -1,0 +1,1 @@
+ALTER TABLE balls ADD COLUMN IF NOT EXISTS ai_commentary TEXT;
